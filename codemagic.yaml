@@ -1,34 +1,4 @@
 
-workflows:
-  softinsta-ios:
-    name: Softinsta iOS Build
-    max_build_duration: 60
-    instance_type: mac_mini_m2
-
-    environment:
-      xcode: latest
-
-    scripts:
-      - name: Extract Softinsta project
-        script: |
-          mkdir -p extracted
-          unzip -q Softinsta-full-project.zip -d extracted
-          cd extracted/softinsta_check
-
-          npm install
-          npm install @capacitor/ios@^6.2.0
-
-      - name: Build web application
-        script: |
-          cd extracted/softinsta_check
-          npm run build
-
-      - name: Generate iOS project
-        script: |
-          cd extracted/softinsta_check
-          npx cap add ios
-          npx cap sync ios
-
       - name: Compile iOS application
         script: |
           cd extracted/softinsta_check
@@ -39,7 +9,7 @@ workflows:
             -sdk iphoneos \
             -derivedDataPath build/ios/DerivedData \
             CODE_SIGNING_ALLOWED=NO \
+            IPHONEOS_DEPLOYMENT_TARGET=15.0 \
             build
 
-    artifacts:
-      - extracted/softinsta_check/build/ios/DerivedData/Build/Products/Release-iphoneos/*.app
+    
